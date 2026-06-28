@@ -1,0 +1,25 @@
+body{
+    background:#f4f7fb;
+}
+
+.card{
+    border-radius:20px;
+    transition:0.3s ease;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+
+.btn{
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.03);
+}
+
+footer{
+    margin-top:80px;
+}
