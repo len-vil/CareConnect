@@ -49,6 +49,29 @@ export default function Admin() {
     loadAppointments();
 
   }
+  async function completeAppointment(id) {
+
+  const confirmComplete = window.confirm(
+    "Mark this appointment as Completed?"
+  );
+
+  if (!confirmComplete) return;
+
+  const { error } = await supabase
+    .from("appointments")
+    .update({
+      status: "Completed",
+    })
+    .eq("id", id);
+
+  if (error) {
+    alert(error.message);
+  } else {
+    alert("Appointment marked as Completed!");
+    loadAppointments();
+  }
+
+}
 
   const filteredAppointments = appointments.filter((appointment) =>
     appointment.patient_name
@@ -281,12 +304,14 @@ export default function Admin() {
 
                           <span
                             className={`badge rounded-pill px-3 py-2 ${
-                              appointment.status === "Scheduled"
-                                ? "bg-success"
-                                : appointment.status === "Completed"
-                                ? "bg-info"
-                                : "bg-warning text-dark"
-                            }`}
+  appointment.status === "Completed"
+    ? "bg-success"
+    : appointment.status === "Pending"
+    ? "bg-warning text-dark"
+    : appointment.status === "Scheduled"
+    ? "bg-primary"
+    : "bg-secondary"
+}`}
                           >
 
                             {appointment.status}
@@ -297,18 +322,23 @@ export default function Admin() {
 
                         <td>
 
-                          <button
-                            className="btn btn-outline-danger btn-sm"
-                            onClick={() =>
-                              deleteAppointment(
-                                appointment.id
-                              )
-                            }
-                          >
-                            🗑 Delete
-                          </button>
+  {appointment.status !== "Completed" && (
+    <button
+      className="btn btn-success btn-sm me-2"
+      onClick={() => completeAppointment(appointment.id)}
+    >
+      ✅ Complete
+    </button>
+  )}
 
-                        </td>
+  <button
+    className="btn btn-danger btn-sm"
+    onClick={() => deleteAppointment(appointment.id)}
+  >
+    🗑 Delete
+  </button>
+
+</td>
 
                       </tr>
 
